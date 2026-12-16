@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OFFSCRIPT® | Premium Streetwear</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--black:#111;
+--cream:#f5f2ed;
+--burgundy:#4b071d;
+--grey:#777;
+}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:var(--cream);
+color:var(--black);
+}
+.announcement{
+background:#111;color:white;text-align:center;
+padding:12px;font-size:10px;letter-spacing:2px;
+}
+header{
+height:75px;padding:0 6%;
+display:flex;align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #ddd;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}
+.logo sup{font-size:9px}
+nav{display:flex;gap:25px}
+nav a{color:inherit;text-decoration:none;font-size:11px;letter-spacing:1px}
+.bag{border:0;background:none;font-weight:bold;cursor:pointer}
+.hero{
+min-height:570px;
+background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.05)),
+url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=1600') center/cover;
+display:flex;align-items:center;padding:8%;
+color:white;
+}
+.hero-content{max-width:500px}
+.eyebrow{font-size:11px;letter-spacing:4px;margin-bottom:20px}
+.hero h1{font-size:clamp(45px,8vw,85px);line-height:.95;letter-spacing:-4px}
+.hero p{margin:25px 0;line-height:1.7;font-size:13px}
+.button{
+display:inline-block;background:white;color:#111;
+padding:16px 28px;text-decoration:none;
+font-size:10px;letter-spacing:2px;font-weight:bold;
+border:0;cursor:pointer;
+}
+section{padding:75px 7%}
+.section-head{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:30px;
+}
+.section-head h2{font-size:25px;letter-spacing:-1px}
+.section-head span{font-size:10px;letter-spacing:2px;color:#777}
+.products{
+display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+}
+.product-image{
+position:relative;overflow:hidden;background:#ddd;
+aspect-ratio:3/4;
+}
+.product-image img{
+width:100%;height:100%;object-fit:cover;
+transition:transform .5s;
+}
+.product-card:hover img{transform:scale(1.04)}
+.tag{
+position:absolute;top:14px;left:14px;
+background:white;padding:8px 10px;
+font-size:9px;letter-spacing:1px;
+}
+.product-info{padding:15px 0}
+.product-info h3{font-size:13px;margin-bottom:8px}
+.product-info p{font-size:12px;color:#777}
+.product-info .price{color:#111;font-weight:bold;margin-top:9px}
+.details{
+margin-top:13px;
+display:flex;gap:8px;align-items:center;
+}
+select{
+padding:10px;border:1px solid #ccc;
+background:transparent;font-size:11px;
+}
+.add{
+flex:1;background:#111;color:white;
+border:0;padding:12px;font-size:10px;
+letter-spacing:1px;cursor:pointer;
+}
+.add:hover{background:var(--burgundy)}
+.banner{
+background:var(--burgundy);color:white;
+text-align:center;padding:75px 20px;
+}
+.banner h2{font-size:clamp(30px,5vw,50px);letter-spacing:-2px}
+.banner p{font-size:12px;margin-top:18px;line-height:1.8}
+.about{max-width:650px;margin:auto;text-align:center}
+.about h2{font-size:28px;margin-bottom:20px}
+.about p{font-size:13px;line-height:1.9;color:#666}
+footer{
+background:#111;color:white;padding:45px 7%;
+display:flex;justify-content:space-between;gap:25px;
+}
+footer p{font-size:10px;color:#aaa;margin-top:12px}
+footer a{color:white;text-decoration:none;font-size:11px}
+.cart-panel{
+display:none;position:fixed;inset:0;
+background:rgba(0,0,0,.55);z-index:10;
+justify-content:flex-end;
+}
+.cart-content{
+background:var(--cream);width:100%;max-width:400px;
+padding:30px;overflow:auto;
+}
+.cart-top{display:flex;justify-content:space-between;margin-bottom:30px}
+.close{border:0;background:none;font-size:25px;cursor:pointer}
+.cart-item{padding:15px 0;border-bottom:1px solid #ddd;font-size:13px}
+.cart-total{margin:25px 0;font-weight:bold}
+.checkout{
+width:100%;padding:16px;background:#111;color:white;
+border:0;cursor:pointer;letter-spacing:2px;
+}
+@media(max-width:700px){
+header{padding:0 5%;height:65px}
+nav{gap:12px}
+nav a{font-size:9px}
+.logo{font-size:22px}
+.hero{min-height:490px}
+.products{grid-template-columns:repeat(2,1fr);gap:12px}
+section{padding:55px 5%}
+.product-info h3{font-size:11px}
+.details{flex-wrap:wrap}
+.details select{width:100%}
+footer{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+COMPLIMENTARY UK DELIVERY ON ORDERS OVER £75
+</div>
+
+<header>
+<div class="logo">OFFSCRIPT<sup>®</sup></div>
+<nav>
+<a href="#shop">SHOP</a>
+<a href="#about">ABOUT</a>
+</nav>
+<button class="bag" onclick="openCart()">
+BAG (<span id="count">0</span>)
+</button>
+</header>
+
+<div class="hero">
+<div class="hero-content">
+<div class="eyebrow">OFFSCRIPT® — COLLECTION 001</div>
+<h1>EVERYDAY.<br>UNSCRIPTED.</h1>
+<p>Premium everyday essentials. Discover considered streetwear designed for those who move differently.</p>
+<a href="#shop" class="button">EXPLORE COLLECTION</a>
+</div>
+</div>
+
+<section id="shop">
+<div class="section-head">
+<h2>THE COLLECTION</h2>
+<span>01 — ESSENTIALS</span>
+</div>
+
+<div class="products">
+
+<div class="product-card">
+<div class="product-image">
+<span class="tag">BESTSELLER</span>
+<img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700" alt="Burgundy hoodie">
+</div>
+<div class="product-info">
+<h3>Signature Burgundy Hoodie</h3>
+<p>Heavyweight premium fleece</p>
+<div class="price">£65.00</div>
+<div class="details">
+<select id="size1">
+<option value="">SIZE</option>
+<option>S</option><option>M</option>
+<option>L</option><option>XL</option><option>XXL</option>
+</select>
+<button class="add" onclick="addItem('Signature Burgundy Hoodie',65,'size1')">ADD TO BAG</button>
+</div>
+</div>
+</div>
+
+<div class="product-card">
+<div class="product-image">
+<span class="tag">ESSENTIAL</span>
+<img src="https://images.unsplash.com/photo-1578681994506-b8f463449011?w=700" alt="Black hoodie">
+</div>
+<div class="product-info">
+<h3>Essential Black Hoodie</h3>
+<p>Relaxed oversized fit</p>
+<div class="price">£60.00</div>
+<div class="details">
+<select id="size2">
+<option value="">SIZE</option>
+<option>S</option><option>M</option>
+<option>L</option><option>XL</option><option>XXL</option>
+</select>
+<button class="add" onclick="addItem('Essential Black Hoodie',60,'size2')">ADD TO BAG</button>
+</div>
+</div>
+</div>
+
+<div class="product-card">
+<div class="product-image">
+<span class="tag">NEW ARRIVAL</span>
+<img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=700" alt="Neutral sweatshirt">
+</div>
+<div class="product-info">
+<h3>Core Everyday Sweatshirt</h3>
+<p>Premium cotton blend</p>
+<div class="price">£55.00</div>
+<div class="details">
+<select id="size3">
+<option value="">SIZE</option>
+<option>S</option><option>M</option>
+<option>L</option><option>XL</option><option>XXL</option>
+</select>
+<button class="add" onclick="addItem('Core Everyday Sweatshirt',55,'size3')">ADD TO BAG</button>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<div class="banner">
+<h2>NOT MADE TO FIT IN.</h2>
+<p>OFFSCRIPT® — A DIFFERENT WAY OF THINKING.</p>
+</div>
+
+<section id="about">
+<div class="about">
+<h2>BEYOND THE EXPECTED.</h2>
+<p>OFFSCRIPT is built around individuality, quality and considered design. We believe everyday clothing should make a statement without saying too much. Less noise. More identity.</p>
+</div>
+</section>
+
+<footer>
+<div>
+<div class="logo">OFFSCRIPT®</div>
+<p>EVERYDAY. UNSCRIPTED.</p>
+</div>
+<div>
+<a href="#shop">SHOP COLLECTION</a>
+<p>Premium everyday essentials.</p>
+</div>
+<div>
+<a href="#about">OUR STORY</a>
+<p>© 2026 OFFSCRIPT. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+
+<div class="cart-panel" id="cart">
+<div class="cart-content">
+<div class="cart-top">
+<h2>YOUR BAG</h2>
+<button class="close" onclick="closeCart()">×</button>
+</div>
+<div id="cart-items">Your bag is currently empty.</div>
+<div class="cart-total">TOTAL: £<span id="total">0.00</span></div>
+<button class="checkout" onclick="checkout()">CONTINUE TO CHECKOUT</button>
+</div>
+</div>
+
+<script>
+let items=[];
+
+function addItem(name,price,sizeId){
+const size=document.getElementById(sizeId).value;
+if(!size){
+alert("Please select a size first.");
+return;
+}
+items.push({name,price,size});
+updateCart();
+alert("Added to your bag!");
+}
+
+function updateCart(){
+document.getElementById("count").textContent=items.length;
+document.getElementById("cart-items").innerHTML=
+items.length===0?"Your bag is currently empty.":
+items.map((item,index)=>`
+<div class="cart-item">
+<strong>${item.name}</strong><br>
+Size: ${item.size} — £${item.price.toFixed(2)}
+<br><button onclick="removeItem(${index})">Remove</button>
+</div>`).join("");
+
+let total=items.reduce((sum,item)=>sum+item.price,0);
+document.getElementById("total").textContent=total.toFixed(2);
+}
+
+function removeItem(index){
+items.splice(index,1);
+updateCart();
+}
+
+function openCart(){
+document.getElementById("cart").style.display="flex";
+}
+
+function closeCart(){
+document.getElementById("cart").style.display="none";
+}
+
+function checkout(){
+if(items.length===0){
+alert("Your bag is empty.");
+return;
+}
+alert("Your shopping bag works! Online payments still need to be connected.");
+}
+</script>
+
+</body>
+</html>
